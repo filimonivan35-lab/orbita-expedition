@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ORBITA • Атлас далёких миров</title>
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060405">
+<meta name="description" content="Звуковая экспедиция по четырём вымышленным планетам. От красных скал Веспера до фиолетового океана Миреи.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="media/motion/wide/first.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" href="media/motion/tall/first.webp" as="image" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="flight.js?v=2"></script>
+<script defer src="motion.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
+</head>
+<body>
+<main id="journey">
+<div class="sky" aria-hidden="true">
+<img id="flightPoster" alt="" fetchpriority="high"><canvas id="flightCanvas" aria-hidden="true"></canvas><div id="space"></div>
+<div class="shade"></div>
+</div>
+<canvas id="dust" aria-hidden="true" hidden></canvas>
+<header>
+<button class="logo" data-jump="0" aria-label="Orbita, в начало"><img src="mark.svg" alt="">ORBITA</button>
+<nav id="nav" aria-label="Навигация"><button data-jump="0" class="current">Экспедиция</button><button data-jump="8">Атлас планет</button><button data-jump="9">О проекте</button></nav>
+<div class="tools">
+<button id="audio" aria-pressed="false" aria-label="Звук"><span id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="soundLabel">Звук</span></button>
+<button id="full" aria-label="Во весь экран"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button>
+</div>
+</header>
+<div id="planetView" hidden>
+<div class="orbitPath"></div><div class="orbitPath second"></div>
+<canvas id="globe" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="359" aria-label="Повернуть планету, используйте клавиши влево и вправо"></canvas>
+<div class="dragHint"><svg viewBox="0 0 34 18"><ellipse cx="17" cy="9" rx="16" ry="5"/><circle cx="17" cy="9" r="8" fill="#090909"/></svg> Вращайте планету</div>
+</div>
+<section id="story" aria-live="polite">
+<div class="kicker"><span id="category"></span></div>
+<h1 id="worldName"></h1>
+<p id="lead"></p>
+<dl id="metrics"></dl>
+<button id="explore" class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M16.3 7.7 13.5 13.5 7.7 16.3 10.5 10.5Z" fill="currentColor"/></svg><span>Исследовать</span></button>
+<button id="orbitOpen" class="orbitLink" hidden>Вращать планету</button>
+</section>
+<button id="orbitClose" class="round" aria-label="Вернуться к фильму" hidden><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+<section id="atlas" hidden>
+<div class="kicker">Маршрут экспедиции</div>
+<h2>Атлас планет</h2>
+<div id="panels"></div>
+</section>
+<section id="about" hidden>
+<div class="finaleArt" aria-hidden="true"></div>
+<div class="finaleBody">
+ <div class="kicker">О проекте</div>
+ <h2>За пределами<br>земного <em>света.</em></h2>
+ <p>ORBITA приглашает в путешествие по четырём вымышленным мирам. В их небе встречаются кольца, полярные сияния и солнечные затмения.</p>
+ <p class="finaleNote">24 секунды космоса, которые можно исследовать в своём темпе.</p>
+</div>
+<button id="play" aria-label="Смотреть фильм"><span class="playRing"><svg viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z" fill="currentColor"/></svg></span><span class="playText"><strong>Смотреть фильм</strong><small>00:24 · Со звуком</small></span></button>
+<div class="finaleFoot">
+ <div class="finaleWorlds" aria-label="Четыре мира экспедиции"><i></i><i></i><i></i><i></i><span>VESPER / NIVAL / SOLARA / MIREA</span></div>
+ <button data-jump="0" class="restart"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.4 6M4 4v7h7"/></svg> Повторить полёт</button>
+</div>
+</section>
+<footer>
+<div id="pager">
+<button id="prev" class="round" aria-label="Предыдущая планета"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+<button id="next" class="round" aria-label="Следующая планета"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+<div class="count"><b id="count">01</b><span class="track"><i></i></span>04</div>
+</div>
+<button id="scroll"><span class="mouse"></span><span>Листайте вниз</span></button>
+<div id="choices" role="group" aria-label="Выбор планеты"></div>
+</footer>
+<dialog id="theater" aria-label="Фильм ORBITA"><video playsinline controls preload="none" src="media/film.mp4"></video><button id="close" class="round" aria-label="Закрыть фильм"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button></dialog>
+<noscript>Для полёта включите JavaScript в браузере.</noscript>
+</main>
+<div id="rail" aria-hidden="true"></div>
+</body></html>
